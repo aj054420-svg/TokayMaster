@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="#17171F"
+    android:background="@drawable/bg_card"
     android:padding="8dp">
 
     <FrameLayout
@@ -16,7 +16,24 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="centerCrop"
-            android:background="#1F1F2A" />
+            android:background="@color/tokay_surface_alt" />
+
+        <TextView
+            android:id="@+id/item_new_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_badge"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:text="@string/badge_nuevo"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/item_video_badge"
@@ -24,7 +41,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="top|end"
             android:layout_margin="6dp"
-            android:background="#E63946"
+            android:background="@drawable/bg_badge"
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
             android:paddingTop="2dp"
@@ -40,8 +57,8 @@
         android:id="@+id/item_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:textColor="#F4F1FA"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/tokay_text"
         android:textSize="14sp"
         android:textStyle="bold"
         android:maxLines="2"
@@ -51,6 +68,6 @@
         android:id="@+id/item_category"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#E8C96A"
+        android:textColor="@color/tokay_text_secondary"
         android:textSize="12sp" />
 </LinearLayout>

@@ -3,7 +3,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0D0D12">
+    android:background="@color/tokay_bg">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -16,14 +16,14 @@
             android:layout_width="match_parent"
             android:layout_height="420dp"
             android:scaleType="fitCenter"
-            android:background="#000000"
+            android:background="@drawable/bg_preview"
             android:visibility="gone" />
 
         <VideoView
             android:id="@+id/detail_video"
             android:layout_width="match_parent"
             android:layout_height="420dp"
-            android:background="#000000"
+            android:background="@drawable/bg_preview"
             android:visibility="gone" />
 
         <TextView
@@ -31,7 +31,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:textColor="#F4F1FA"
+            android:textColor="@color/tokay_text"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -39,14 +39,14 @@
             android:id="@+id/detail_category"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#E8C96A"
+            android:textColor="@color/tokay_red_bright"
             android:textSize="14sp" />
 
         <TextView
             android:id="@+id/detail_meta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#A9A3BD"
+            android:textColor="@color/tokay_text_secondary"
             android:textSize="13sp" />
 
         <TextView
@@ -54,10 +54,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:textColor="#A9A3BD"
+            android:textColor="@color/tokay_text_secondary"
             android:textSize="14sp" />
 
         <Button
+            android:background="@drawable/bg_button_primary"
+            android:textColor="@color/tokay_text"
+            android:textStyle="bold"
+            android:padding="14dp"
             android:id="@+id/btn_wallpaper"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -66,6 +70,10 @@
             android:visibility="gone" />
 
         <Button
+            android:background="@drawable/bg_button_primary"
+            android:textColor="@color/tokay_text"
+            android:textStyle="bold"
+            android:padding="14dp"
             android:id="@+id/btn_live_wallpaper"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -74,6 +82,10 @@
             android:visibility="gone" />
 
         <Button
+            android:background="@drawable/bg_button_secondary"
+            android:textColor="@color/tokay_text"
+            android:textStyle="bold"
+            android:padding="14dp"
             android:id="@+id/btn_play"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -82,6 +94,10 @@
             android:visibility="gone" />
 
         <Button
+            android:background="@drawable/bg_button_primary"
+            android:textColor="@color/tokay_text"
+            android:textStyle="bold"
+            android:padding="14dp"
             android:id="@+id/btn_ringtone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -90,6 +106,10 @@
             android:visibility="gone" />
 
         <Button
+            android:background="@drawable/bg_button_secondary"
+            android:textColor="@color/tokay_text"
+            android:textStyle="bold"
+            android:padding="14dp"
             android:id="@+id/btn_notification"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -98,6 +118,10 @@
             android:visibility="gone" />
 
         <Button
+            android:background="@drawable/bg_button_secondary"
+            android:textColor="@color/tokay_text"
+            android:textStyle="bold"
+            android:padding="14dp"
             android:id="@+id/btn_download"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

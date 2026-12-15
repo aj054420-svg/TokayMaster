@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Tokay Master: oscuro premium rojo. Encabezado, buscador, contenido y navegación inferior. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#0D0D12">
+    android:background="@color/tokay_bg">
 
     <!-- Encabezado con el logo del dragón de Mopri -->
     <LinearLayout
@@ -11,12 +12,14 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:padding="16dp"
-        android:background="#1C0F16">
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="6dp">
 
         <ImageView
-            android:layout_width="64dp"
-            android:layout_height="64dp"
+            android:layout_width="58dp"
+            android:layout_height="58dp"
             android:src="@drawable/logo"
             android:contentDescription="Logo de Tokay Master" />
 
@@ -31,70 +34,61 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="TOKAY MASTER"
-                android:textColor="#F4F1FA"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/tagline"
-                android:textColor="#A9A3BD"
-                android:textSize="13sp" />
+                android:textColor="@color/tokay_red_bright"
+                android:textSize="23sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.04" />
 
             <TextView
                 android:id="@+id/header_counts"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="#E8C96A"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:textColor="@color/tokay_text_secondary"
+                android:textSize="13sp" />
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Pestañas -->
-    <LinearLayout
+    <!-- Buscador -->
+    <EditText
+        android:id="@+id/search_input"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="8dp">
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_search"
+        android:hint="@string/search_hint"
+        android:textColor="@color/tokay_text"
+        android:textColorHint="@color/tokay_text_muted"
+        android:textSize="15sp"
+        android:padding="14dp"
+        android:singleLine="true"
+        android:inputType="text"
+        android:imeOptions="actionSearch" />
 
-        <Button
-            android:id="@+id/tab_fondos"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/tab_fondos" />
+    <!-- Título de la sección -->
+    <TextView
+        android:id="@+id/section_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/section_destacados"
+        android:textColor="@color/tokay_red_bright"
+        android:textSize="21sp"
+        android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/tab_movimiento"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/tab_movimiento" />
-
-        <Button
-            android:id="@+id/tab_tonos"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/tab_tonos" />
-
-        <Button
-            android:id="@+id/tab_notif"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/tab_notif" />
-    </LinearLayout>
-
-    <!-- Filtro por categoría -->
+    <!-- Filtro por categoría (se oculta en Inicio) -->
     <Spinner
         android:id="@+id/category_spinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="12dp" />
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_search"
+        android:padding="4dp" />
 
     <!-- Estado / error -->
     <TextView
@@ -102,7 +96,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="16dp"
-        android:textColor="#A9A3BD"
+        android:textColor="@color/tokay_text_secondary"
         android:textSize="15sp"
         android:visibility="gone" />
 
@@ -111,19 +105,25 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_button_primary"
         android:text="@string/retry"
+        android:textColor="@color/tokay_text"
+        android:textStyle="bold"
+        android:paddingStart="28dp"
+        android:paddingEnd="28dp"
         android:visibility="gone" />
 
-    <!-- Rejilla de fondos -->
+    <!-- Rejilla de fondos / destacados -->
     <GridView
         android:id="@+id/grid_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:numColumns="2"
-        android:verticalSpacing="8dp"
-        android:horizontalSpacing="8dp"
-        android:padding="8dp"
+        android:verticalSpacing="12dp"
+        android:horizontalSpacing="12dp"
+        android:padding="16dp"
+        android:clipToPadding="false"
         android:stretchMode="columnWidth" />
 
     <!-- Lista de tonos -->
@@ -132,7 +132,99 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="8dp"
+        android:padding="16dp"
+        android:clipToPadding="false"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="12dp"
         android:visibility="gone" />
+
+    <!-- Navegación inferior -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/tokay_bg_deep"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/tab_inicio"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="⌂\nInicio"
+            android:textColor="@color/nav_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/tab_fondos"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="🖼\nFondos"
+            android:textColor="@color/nav_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/tab_movimiento"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="▶\nMovimiento"
+            android:textColor="@color/nav_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/tab_tonos"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="♪\nTonos"
+            android:textColor="@color/nav_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/tab_notif"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="🔔\nNotificaciones"
+            android:textColor="@color/nav_text_color"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
 
 </LinearLayout>
