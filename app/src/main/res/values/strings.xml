@@ -51,4 +51,9 @@
     <string name="counts_format">%1$d fondos · %2$d con movimiento · %3$d tonos</string>
     <string name="size_format">%1$s</string>
     <string name="duration_format">%1$s</string>
+    <string name="tab_inicio">Inicio</string>
+    <string name="search_hint">Buscar fondos y tonos</string>
+    <string name="section_destacados">Destacados</string>
+    <string name="badge_nuevo">NUEVO</string>
+    <string name="search_empty">Nada coincide con tu búsqueda.</string>
 </resources>

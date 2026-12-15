@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tokay Master: oscuro premium rojo -->
+    <color name="tokay_bg">#0D0507</color>
+    <color name="tokay_bg_deep">#080304</color>
+    <color name="tokay_surface">#1C0D11</color>
+    <color name="tokay_surface_alt">#261218</color>
+    <color name="tokay_red">#E82127</color>
+    <color name="tokay_red_bright">#FF2E35</color>
+    <color name="tokay_red_dark">#8F1116</color>
+    <color name="tokay_red_border">#5A1A20</color>
+    <color name="tokay_text">#FFFFFF</color>
+    <color name="tokay_text_secondary">#C9A7AD</color>
+    <color name="tokay_text_muted">#8E7379</color>
+</resources>

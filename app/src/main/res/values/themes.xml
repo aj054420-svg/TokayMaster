@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TokayMaster" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/tokay_bg</item>
+        <item name="android:colorBackground">@color/tokay_bg</item>
+        <item name="android:textColorPrimary">@color/tokay_text</item>
+        <item name="android:textColorSecondary">@color/tokay_text_secondary</item>
+        <item name="android:colorAccent">@color/tokay_red_bright</item>
+        <item name="android:statusBarColor">@color/tokay_bg_deep</item>
+        <item name="android:navigationBarColor">@color/tokay_bg_deep</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:alertDialogTheme">@style/Theme.TokayMaster.Dialog</item>
+    </style>
+
+    <style name="Theme.TokayMaster.Dialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@color/tokay_surface</item>
+        <item name="android:colorBackground">@color/tokay_surface</item>
+        <item name="android:textColorPrimary">@color/tokay_text</item>
+        <item name="android:textColorSecondary">@color/tokay_text_secondary</item>
+        <item name="android:colorAccent">@color/tokay_red_bright</item>
+    </style>
+</resources>
