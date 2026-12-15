@@ -8,10 +8,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.text.Editable
+import android.text.TextWatcher
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.BaseAdapter
 import android.widget.Button
+import android.widget.EditText
 import android.widget.GridView
 import android.widget.ImageView
 import android.widget.ListView
@@ -37,10 +40,19 @@ class MainActivity : Activity() {
     private lateinit var categorySpinner: Spinner
     private lateinit var gridView: GridView
     private lateinit var listView: ListView
-    private lateinit var tabFondos: Button
-    private lateinit var tabMovimiento: Button
-    private lateinit var tabTonos: Button
-    private lateinit var tabNotif: Button
+    private lateinit var tabInicio: TextView
+    private lateinit var tabFondos: TextView
+    private lateinit var tabMovimiento: TextView
+    private lateinit var tabTonos: TextView
+    private lateinit var tabNotif: TextView
+    private lateinit var searchInput: EditText
+    private lateinit var sectionTitle: TextView
+
+    /** true = pestaña Inicio (Destacados); false = una de las 4 secciones. */
+    private var isHome: Boolean = true
+    private var searchQuery: String = ""
+    /** IDs de los ítems más recientes del catálogo (etiqueta NUEVO). */
+    private var newestIds: Set<String> = emptySet()
 
     private var catalog: Catalog? = null
     private var currentTab: Tipo = Tipo.FONDO
@@ -57,16 +69,29 @@ class MainActivity : Activity() {
         categorySpinner = findViewById(R.id.category_spinner)
         gridView = findViewById(R.id.grid_view)
         listView = findViewById(R.id.list_view)
+        tabInicio = findViewById(R.id.tab_inicio)
         tabFondos = findViewById(R.id.tab_fondos)
         tabMovimiento = findViewById(R.id.tab_movimiento)
         tabTonos = findViewById(R.id.tab_tonos)
         tabNotif = findViewById(R.id.tab_notif)
+        searchInput = findViewById(R.id.search_input)
+        sectionTitle = findViewById(R.id.section_title)
 
+        tabInicio.setOnClickListener { switchHome() }
         tabFondos.setOnClickListener { switchTab(Tipo.FONDO) }
         tabMovimiento.setOnClickListener { switchTab(Tipo.MOVIMIENTO) }
         tabTonos.setOnClickListener { switchTab(Tipo.TONO_LLAMADA) }
         tabNotif.setOnClickListener { switchTab(Tipo.NOTIFICACION) }
         retryButton.setOnClickListener { loadCatalog() }
+
+        searchInput.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                searchQuery = s?.toString()?.trim()?.lowercase() ?: ""
+                refreshList()
+            }
+        })
 
         categorySpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(
@@ -112,24 +137,57 @@ class MainActivity : Activity() {
                     loaded.movimiento.size,
                     loaded.tonos.size + loaded.notificaciones.size
                 )
-                switchTab(Tipo.FONDO)
+                // Los ítems se agregan al final del catálogo: los últimos
+                // son los más recientes y llevan la etiqueta NUEVO.
+                newestIds = loaded.items.takeLast(NEWEST_COUNT).map { it.id }.toSet()
+                switchHome()
             }
         }.start()
     }
 
+    private fun switchHome() {
+        isHome = true
+        updateNavSelection()
+        sectionTitle.text = getString(R.string.section_destacados)
+        categorySpinner.visibility = View.GONE
+        refreshList()
+    }
+
     private fun switchTab(tab: Tipo) {
+        isHome = false
         currentTab = tab
         currentCategory = ""
-        tabFondos.isSelected = tab == Tipo.FONDO
-        tabMovimiento.isSelected = tab == Tipo.MOVIMIENTO
-        tabTonos.isSelected = tab == Tipo.TONO_LLAMADA
-        tabNotif.isSelected = tab == Tipo.NOTIFICACION
+        updateNavSelection()
+        sectionTitle.text = getString(
+            when (tab) {
+                Tipo.FONDO -> R.string.tab_fondos
+                Tipo.MOVIMIENTO -> R.string.tab_movimiento
+                Tipo.TONO_LLAMADA -> R.string.tab_tonos
+                Tipo.NOTIFICACION -> R.string.tab_notif
+            }
+        )
+        categorySpinner.visibility = View.VISIBLE
         rebuildCategories()
         refreshList()
     }
 
+    private fun updateNavSelection() {
+        tabInicio.isSelected = isHome
+        tabFondos.isSelected = !isHome && currentTab == Tipo.FONDO
+        tabMovimiento.isSelected = !isHome && currentTab == Tipo.MOVIMIENTO
+        tabTonos.isSelected = !isHome && currentTab == Tipo.TONO_LLAMADA
+        tabNotif.isSelected = !isHome && currentTab == Tipo.NOTIFICACION
+    }
+
     private fun itemsForTab(): List<CatalogItem> {
         val cat = catalog ?: return emptyList()
+        if (isHome) {
+            // Destacados: lo más reciente en fondos y movimiento.
+            return cat.items
+                .filter { it.tipo == Tipo.FONDO || it.tipo == Tipo.MOVIMIENTO }
+                .takeLast(DESTACADOS_COUNT)
+                .reversed()
+        }
         return when (currentTab) {
             Tipo.FONDO -> cat.fondos
             Tipo.MOVIMIENTO -> cat.movimiento
@@ -141,23 +199,37 @@ class MainActivity : Activity() {
     private fun rebuildCategories() {
         val cats = listOf(getString(R.string.all_categories)) +
             itemsForTab().map { it.categoria }.distinct().sorted()
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, cats)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        val adapter = ArrayAdapter(this, R.layout.spinner_item, cats)
+        adapter.setDropDownViewResource(R.layout.spinner_dropdown_item)
         categorySpinner.adapter = adapter
         categorySpinner.setSelection(0)
         currentCategory = cats[0]
     }
 
     private fun filteredItems(): List<CatalogItem> {
-        val all = itemsForTab()
+        var result = itemsForTab()
         val allLabel = getString(R.string.all_categories)
-        if (currentCategory.isEmpty() || currentCategory == allLabel) return all
-        return all.filter { it.categoria == currentCategory }
+        if (!isHome && currentCategory.isNotEmpty() && currentCategory != allLabel) {
+            result = result.filter { it.categoria == currentCategory }
+        }
+        if (searchQuery.isNotEmpty()) {
+            // En Inicio la búsqueda abarca todo el catálogo visual;
+            // en una sección, solo esa sección.
+            val base = if (isHome) {
+                (catalog?.items ?: emptyList())
+                    .filter { it.tipo == Tipo.FONDO || it.tipo == Tipo.MOVIMIENTO }
+            } else result
+            result = base.filter {
+                it.nombre.lowercase().contains(searchQuery) ||
+                    it.categoria.lowercase().contains(searchQuery)
+            }
+        }
+        return result
     }
 
     private fun refreshList() {
         val items = filteredItems()
-        if (currentTab == Tipo.TONO_LLAMADA || currentTab == Tipo.NOTIFICACION) {
+        if (!isHome && (currentTab == Tipo.TONO_LLAMADA || currentTab == Tipo.NOTIFICACION)) {
             gridView.visibility = View.GONE
             listView.visibility = View.VISIBLE
             listView.adapter = ToneListAdapter(items)
@@ -167,7 +239,9 @@ class MainActivity : Activity() {
             gridView.adapter = CatalogGridAdapter(items)
         }
         if (items.isEmpty()) {
-            statusView.text = getString(R.string.empty_list)
+            statusView.text = getString(
+                if (searchQuery.isNotEmpty()) R.string.search_empty else R.string.empty_list
+            )
             statusView.visibility = View.VISIBLE
         } else {
             statusView.visibility = View.GONE
@@ -205,6 +279,8 @@ class MainActivity : Activity() {
             view.findViewById<TextView>(R.id.item_name).text = item.nombre
             view.findViewById<TextView>(R.id.item_category).text = item.categoria
             badge.visibility = if (item.tipo == Tipo.MOVIMIENTO) View.VISIBLE else View.GONE
+            view.findViewById<TextView>(R.id.item_new_badge).visibility =
+                if (item.id in newestIds) View.VISIBLE else View.GONE
             image.setImageBitmap(null)
             image.setTag(item.id)
             loadThumbnail(item, image)
@@ -223,7 +299,7 @@ class MainActivity : Activity() {
             }
             val thumbUrl = item.miniatura
             if (thumbUrl == null) {
-                imageView.setBackgroundColor(0xFF1F1F2A.toInt())
+                imageView.setBackgroundColor(0xFF261218.toInt())
                 return
             }
             val thumbItem = item.copy(url = thumbUrl)
@@ -274,5 +350,12 @@ class MainActivity : Activity() {
             val total = seconds.toInt()
             return "${total / 60}:${String.format("%02d", total % 60)}"
         }
+    }
+
+    companion object {
+        /** Cuántos ítems recientes llevan la etiqueta NUEVO. */
+        private const val NEWEST_COUNT = 14
+        /** Cuántos destacados se muestran en Inicio. */
+        private const val DESTACADOS_COUNT = 12
     }
 }
