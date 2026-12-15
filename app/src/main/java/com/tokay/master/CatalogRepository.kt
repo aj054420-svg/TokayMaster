@@ -20,11 +20,11 @@ object CatalogRepository {
 
     /** URL pública del catálogo (se genera con tools/generar_catalogo.py). */
     const val CATALOG_URL =
-        "https://aj054420-svg.github.io/angel-digital-studio/tokay/catalog.json"
+        "https://angel-digital-studio.github.io/tokay/catalog.json"
 
     /** Prefijo para construir la URL completa de cada archivo. */
     const val BASE_URL =
-        "https://aj054420-svg.github.io/angel-digital-studio/tokay/"
+        "https://angel-digital-studio.github.io/tokay/"
 
     private const val CACHE_NAME = "catalog.json"
     private const val TIMEOUT_MS = 15000
