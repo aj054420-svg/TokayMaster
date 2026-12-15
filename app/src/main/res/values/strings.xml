@@ -39,12 +39,15 @@
     <string name="need_storage_msg">En tu versión de Android hace falta el permiso de almacenamiento para guardar el tono. ¿Lo autorizas?</string>
     <string name="need_storage_ok">Sí, autorizar</string>
     <string name="need_storage_denied">Sin el permiso de almacenamiento no puedo guardar el tono.</string>
-    <string name="live_wallpaper_hint">Se abrirá la vista previa del sistema: toca "Establecer fondo de pantalla" para confirmar.</string>
+    <string name="live_wallpaper_hint">Se abrirá la vista previa del sistema: toca "Establecer fondo de pantalla" para confirmar. Puedes poner un video distinto en cada pantalla.</string>
     <string name="live_wallpaper_saved">Video listo. Ahora confirma en la vista previa del sistema.</string>
+    <string name="live_wallpaper_done_home">¡Listo! Este video quedó en tu pantalla principal.</string>
+    <string name="live_wallpaper_done_lock">¡Listo! Este video quedó en tu pantalla de bloqueo. Bloquea el teléfono para verlo.</string>
+    <string name="live_wallpaper_done_both">¡Listo! Este video quedó en las dos pantallas.</string>
     <string name="downloaded_to">Descargado en tu carpeta de Descargas.</string>
     <string name="download_saved_error">No se pudo guardar la descarga.</string>
     <string name="live_wallpaper_label">Tokay Master — fondo animado</string>
-    <string name="live_wallpaper_desc">Fondo animado de Tokay Master: videos originales en bucle.</string>
+    <string name="live_wallpaper_desc">Fondo animado de Tokay Master: un video en bucle para tu pantalla principal y otro distinto para la de bloqueo, si quieres.</string>
     <string name="counts_format">%1$d fondos · %2$d con movimiento · %3$d tonos</string>
     <string name="size_format">%1$s</string>
     <string name="duration_format">%1$s</string>
