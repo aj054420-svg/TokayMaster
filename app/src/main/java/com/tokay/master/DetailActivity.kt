@@ -21,7 +21,9 @@ import java.io.File
 /**
  * Vista previa de un elemento + acciones con un toque:
  *  - Fondo: "Poner de fondo" (principal / bloqueo / ambas).
- *  - Con movimiento: "Poner de fondo animado" (abre la vista previa del sistema).
+ *  - Con movimiento: "Poner de fondo animado" (principal / bloqueo / ambas;
+ *    cada pantalla puede tener su propio video). La primera vez abre la
+ *    vista previa del sistema para confirmar; ya activo, se aplica solo.
  *  - Tono: escuchar, "Poner de tono", "Poner de notificación".
  *  - Todos: "Descargar" (guarda una copia en Descargas).
  */
@@ -110,7 +112,7 @@ class DetailActivity : Activity() {
         btnDownload.visibility = View.VISIBLE
 
         btnWallpaper.setOnClickListener { askWallpaperTarget() }
-        btnLiveWallpaper.setOnClickListener { setLiveWallpaper() }
+        btnLiveWallpaper.setOnClickListener { askLiveWallpaperTarget() }
         btnPlay.setOnClickListener { togglePlay() }
         btnRingtone.setOnClickListener { requestSetTone(isNotification = false) }
         btnNotification.setOnClickListener { requestSetTone(isNotification = true) }
@@ -222,9 +224,73 @@ class DetailActivity : Activity() {
 
     // ---------- Fondo animado ----------
 
-    private fun setLiveWallpaper() {
+    /**
+     * Mismo selector que los fondos estáticos: cada pantalla puede tener
+     * su propio video con movimiento.
+     */
+    private fun askLiveWallpaperTarget() {
+        if (localFile == null) return
+        val options = arrayOf(
+            getString(R.string.wallpaper_home),
+            getString(R.string.wallpaper_lock),
+            getString(R.string.wallpaper_both)
+        )
+        AlertDialog.Builder(this)
+            .setTitle(R.string.wallpaper_where)
+            .setItems(options) { _, which ->
+                val target = when (which) {
+                    0 -> WallpaperTarget.HOME
+                    1 -> WallpaperTarget.LOCK
+                    else -> WallpaperTarget.BOTH
+                }
+                applyLiveWallpaper(target)
+            }
+            .show()
+    }
+
+    private fun applyLiveWallpaper(target: WallpaperTarget) {
         val file = localFile ?: return
-        VideoWallpaperService.saveVideoPath(this, file.absolutePath)
+        statusView.text = getString(R.string.downloading)
+        Thread {
+            val ok = VideoWallpaperService.saveVideoForTarget(this, file, target)
+            runOnUiThread {
+                statusView.text = ""
+                if (!ok) {
+                    Toast.makeText(
+                        this, R.string.wallpaper_error, Toast.LENGTH_SHORT
+                    ).show()
+                    return@runOnUiThread
+                }
+                if (isOurLiveWallpaperActive()) {
+                    // Ya está activo: el servicio detecta el cambio y lo
+                    // aplica solo, sin volver a confirmar en el sistema.
+                    val msg = when (target) {
+                        WallpaperTarget.HOME -> R.string.live_wallpaper_done_home
+                        WallpaperTarget.LOCK -> R.string.live_wallpaper_done_lock
+                        WallpaperTarget.BOTH -> R.string.live_wallpaper_done_both
+                    }
+                    Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+                } else {
+                    // Primera vez: Android pide confirmar en su vista previa.
+                    openLiveWallpaperPreview()
+                }
+            }
+        }.start()
+    }
+
+    /** ¿El fondo animado de Tokay Master ya es el fondo actual? */
+    private fun isOurLiveWallpaperActive(): Boolean {
+        return try {
+            val info = WallpaperManager.getInstance(this).wallpaperInfo
+            info != null &&
+                info.packageName == packageName &&
+                info.serviceName == VideoWallpaperService::class.java.name
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun openLiveWallpaperPreview() {
         val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
             putExtra(
                 WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
